@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results" / "raw"
 OUT = ROOT / "results" / "RESULTS.md"
 BASELINES = {"chrome": "chrome-real", "firefox": "firefox-real"}
-PACKAGES = ["requests", "httpx", "curl_cffi", "playwright", "camoufox", "selenium", "nodriver"]
+PACKAGES = ["requests", "httpx", "curl_cffi", "playwright", "camoufox", "selenium", "seleniumbase", "nodriver"]
 # Client with fixes applied -> the same client without them (see clients/fixes.py).
 FIXES = {
     "selenium-chrome-headless-ua-only": "selenium-chrome-headless",

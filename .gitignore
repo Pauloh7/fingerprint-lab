@@ -13,3 +13,4 @@ results/raw/
 results/smoke/
 results/validation/*.json
 !results/validation/peet_comparison.json
+downloaded_files/

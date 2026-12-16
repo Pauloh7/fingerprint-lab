@@ -17,6 +17,7 @@ clients = [
     "playwright>=1.45",
     "camoufox[geoip]>=0.4",
     "selenium>=4.20",
+    "seleniumbase>=4.60",
     "nodriver>=0.38",
 ]
 dev = ["pytest>=8"]

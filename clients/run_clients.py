@@ -178,6 +178,29 @@ def run_selenium(name: str, headless: bool, fix: str | None = None) -> None:
         driver.quit()
 
 
+def run_seleniumbase(name: str, mode: str, headless: bool = False) -> None:
+    """SeleniumBase with its own defaults; only the lab's certificate is accepted.
+
+    ``mode``: "uc" (UC Mode: chromedriver disconnects while the page loads) or
+    "cdp" (CDP Mode: UC Mode, then the page is driven over CDP only).
+    """
+    from seleniumbase import SB, Driver
+
+    if mode == "uc":
+        driver = Driver(uc=True, headless=headless, chromium_arg="--ignore-certificate-errors")
+        try:
+            driver.uc_open_with_reconnect(url(name), 4)
+            if not wait_for_signals(name):
+                raise TimeoutError("page did not post signals")
+        finally:
+            driver.quit()
+        return
+    with SB(uc=True, headless=headless, chromium_arg="--ignore-certificate-errors") as sb:
+        sb.activate_cdp_mode(url(name))
+        if not wait_for_signals(name):
+            raise TimeoutError("page did not post signals")
+
+
 def run_nodriver(name: str, headless: bool) -> None:
     import nodriver as uc
 
@@ -297,6 +320,9 @@ CLIENTS = {
     "camoufox-headless": lambda n: run_camoufox(n, True),
     "selenium-chrome-headless": lambda n: run_selenium(n, True),
     "selenium-chrome-headed": lambda n: run_selenium(n, False),
+    "seleniumbase-uc-headed": lambda n: run_seleniumbase(n, "uc"),
+    "seleniumbase-cdp-headed": lambda n: run_seleniumbase(n, "cdp"),
+    "seleniumbase-cdp-headless": lambda n: run_seleniumbase(n, "cdp", headless=True),
     "nodriver-headed": lambda n: run_nodriver(n, False),
     "nodriver-headless": lambda n: run_nodriver(n, True),
     "puppeteer-headless": lambda n: run_puppeteer(n, "headless"),
