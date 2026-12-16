@@ -1,0 +1,16 @@
+{
+  "name": "fingerprint-lab-puppeteer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "puppeteer": "26.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  }
+}

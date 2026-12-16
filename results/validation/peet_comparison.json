@@ -1,0 +1,47 @@
+[
+  {
+    "client": "requests",
+    "ja4_lab": "t13d1812h1_85036bcba153_b26ce05bbdd6",
+    "ja4_peet": "t13d1812h1_85036bcba153_b26ce05bbdd6",
+    "ja4_match": true,
+    "h2_lab": null,
+    "h2_peet": null,
+    "h2_match": true
+  },
+  {
+    "client": "httpx-h2",
+    "ja4_lab": "t13d1812h1_85036bcba153_d41ae481755e",
+    "ja4_peet": "t13d1812h1_85036bcba153_d41ae481755e",
+    "ja4_match": true,
+    "h2_lab": "1:4096;2:0;4:65535;5:16384;3:100;6:65536|16777216|0|m,a,s,p",
+    "h2_peet": "1:4096;2:0;4:65535;5:16384;3:100;6:65536|16777216|0|m,a,s,p",
+    "h2_match": true
+  },
+  {
+    "client": "curl_cffi-chrome",
+    "ja4_lab": "t13d1517h2_8daaf6152771_cb7bf5808d99",
+    "ja4_peet": "t13d1517h2_8daaf6152771_cb7bf5808d99",
+    "ja4_match": true,
+    "h2_lab": "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p",
+    "h2_peet": "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p",
+    "h2_match": true
+  },
+  {
+    "client": "curl_cffi-firefox",
+    "ja4_lab": "t13d1517h2_8daaf6152771_3cbfd9057e0d",
+    "ja4_peet": "t13d1517h2_8daaf6152771_3cbfd9057e0d",
+    "ja4_match": true,
+    "h2_lab": "1:65536;2:0;4:131072;5:16384|12517377|0|m,p,a,s",
+    "h2_peet": "1:65536;2:0;4:131072;5:16384|12517377|0|m,p,a,s",
+    "h2_match": true
+  },
+  {
+    "client": "curl_cffi-safari",
+    "ja4_lab": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+    "ja4_peet": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+    "ja4_match": true,
+    "h2_lab": "2:0;3:100;4:2097152;9:1|10420225|0|m,s,a,p",
+    "h2_peet": "2:0;3:100;4:2097152;9:1|10420225|0|m,s,a,p",
+    "h2_match": true
+  }
+]

@@ -1,0 +1,33 @@
+[project]
+name = "fingerprint-lab"
+version = "0.1.0"
+description = "Measure what scraping clients reveal: TLS (JA3/JA4), HTTP/2 and JavaScript fingerprints."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42",
+    "h2>=4.1",
+]
+
+[project.optional-dependencies]
+clients = [
+    "requests>=2.32",
+    "httpx[http2]>=0.27",
+    "curl_cffi>=0.7",
+    "playwright>=1.45",
+    "camoufox[geoip]>=0.4",
+    "selenium>=4.20",
+    "nodriver>=0.38",
+]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fplab"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
