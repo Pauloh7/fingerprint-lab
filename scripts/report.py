@@ -21,6 +21,27 @@ RAW = ROOT / "results" / "raw"
 OUT = ROOT / "results" / "RESULTS.md"
 BASELINES = {"chrome": "chrome-real", "firefox": "firefox-real"}
 PACKAGES = ["requests", "httpx", "curl_cffi", "playwright", "camoufox", "selenium", "nodriver"]
+# Client with fixes applied -> the same client without them (see clients/fixes.py).
+FIXES = {
+    "selenium-chrome-headless-ua-only": "selenium-chrome-headless",
+    "selenium-chrome-headless-fixed": "selenium-chrome-headless",
+    "playwright-chrome-headless-fixed": "playwright-chrome-headless",
+    "puppeteer-headless-fixed": "puppeteer-headless",
+}
+FIX_NOTES = {
+    "selenium-chrome-headless-ua-only": "webdriver flag off; User-Agent string overridden over CDP, no Client Hints",
+    "selenium-chrome-headless-fixed": "webdriver flag off; 1920x1080 screen with taskbar; "
+    "User-Agent and Client Hints overridden over CDP",
+    "playwright-chrome-headless-fixed": "webdriver flag off; 1920x1080 screen with taskbar, no viewport "
+    "emulation; User-Agent and Client Hints overridden over CDP",
+    "puppeteer-headless-fixed": "installed Chrome (`channel: \"chrome\"`); webdriver flag off; 1920x1080 "
+    "screen with taskbar, no viewport emulation; User-Agent and Client Hints overridden",
+}
+
+
+def sec_ch_ua(brands: list[dict]) -> str:
+    """The sec-ch-ua header value Chrome builds from userAgentData brands."""
+    return ", ".join(f'"{b["brand"]}";v="{b["version"]}"' for b in brands)
 
 
 def is_grease_hex(value: str) -> bool:
@@ -101,7 +122,33 @@ def flags(name: str, record: dict, base: dict | None, host_platform: str) -> lis
         return out
     if js.get("webdriver") is True:
         out.append("`navigator.webdriver` is true")
+    # Consistency between what the request headers say and what JavaScript sees.
+    if js.get("user_agent") and js["user_agent"] != ua:
+        out.append("`navigator.userAgent` differs from the User-Agent header")
     uad = js.get("user_agent_data")
+    base_js = (base or {}).get("browser") or {}
+    if fam == "chrome" and isinstance(base_js.get("user_agent_data"), dict):
+        if not isinstance(uad, dict):
+            out.append("`navigator.userAgentData` missing")
+        elif not uad.get("brands"):
+            out.append("`navigator.userAgentData.brands` empty")
+    # Screen and window: checks that do not depend on this host's monitor.
+    screen = js.get("screen") if isinstance(js.get("screen"), dict) else {}
+    window = js.get("window") if isinstance(js.get("window"), dict) else {}
+    if (screen.get("width"), screen.get("height")) == (800, 600):
+        out.append("screen 800x600 (headless default)")
+    if screen and screen.get("avail_width") == screen.get("width") and screen.get(
+        "avail_height"
+    ) == screen.get("height"):
+        out.append("screen has no taskbar area (available size = full size)")
+    inner, outer = window.get("inner"), window.get("outer")
+    if outer == [0, 0]:
+        out.append("window outer size 0x0 when the page script ran")
+    elif inner and outer and (inner[0] > outer[0] or inner[1] > outer[1]):
+        out.append("window inner size larger than outer size")
+    ch_header = header(record, "sec-ch-ua")
+    if isinstance(uad, dict) and ch_header and ch_header != sec_ch_ua(uad.get("brands", [])):
+        out.append("`sec-ch-ua` header differs from userAgentData brands")
     if isinstance(uad, dict) and any("Headless" in b.get("brand", "") for b in uad.get("brands", [])):
         out.append("`HeadlessChrome` in userAgentData brands")
     gl = js.get("webgl") if isinstance(js.get("webgl"), dict) else {}
@@ -154,22 +201,42 @@ def main() -> None:
         "| Client | Claims to be | ALPN | JA4 | HTTP/2 (Akamai) | Differences found |",
         "|---|---|---|---|---|---|",
     ]
+    def found_for(name: str) -> list[str]:
+        rec = records[name]
+        fam = family(rec)
+        return flags(name, rec, records.get(BASELINES[fam]) if fam else None, host_platform)
+
     for name in order:
         rec = records.get(name)
         if rec is None:
             continue
-        fam = family(rec)
-        base = records.get(BASELINES[fam]) if fam else None
         conn = rec["connection"]
         # The Akamai format uses "|", which would split a Markdown table cell.
         h2 = (conn.get("http2") or {}).get("akamai_fingerprint", "-").replace("|", "\\|")
-        found = flags(name, rec, base, host_platform)
+        found = found_for(name)
         if name in BASELINES.values():
             found = ["baseline"] + found
         lines.append(
             f"| `{name}` | {product(rec)} | {conn['alpn_negotiated'] or '-'} | `{conn['tls']['ja4']}` "
             f"| `{h2}` | {'; '.join(found) or 'none'} |"
         )
+    pairs = [(fixed, before) for fixed, before in FIXES.items() if fixed in records and before in records]
+    if pairs:
+        lines += [
+            "",
+            "## Before and after the fixes",
+            "",
+            "Each fixed client is the client above with the changes in `clients/fixes.py` "
+            "(and `clients/puppeteer/run.ts`). Both columns come from the same run.",
+            "",
+            "| Fixed client | What changed | Differences before | Differences after |",
+            "|---|---|---|---|",
+        ]
+        for fixed, before in pairs:
+            lines.append(
+                f"| `{fixed}` | {FIX_NOTES[fixed]} | {'; '.join(found_for(before)) or 'none'} "
+                f"| {'; '.join(found_for(fixed)) or 'none'} |"
+            )
     lines += [
         "",
         "Raw data for each client (full ClientHello, HTTP/2 frames, headers and JavaScript "

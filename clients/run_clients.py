@@ -27,6 +27,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from clients.fixes import AUTOMATION_ARGS, BROWSER_INFO_JS, PROBE_PORT, SCREEN_ARGS, ua_override  # noqa: E402
 from fplab.server import start_in_thread  # noqa: E402
 
 RAW = ROOT / "results" / "raw"
@@ -36,6 +37,11 @@ PORT = 8443
 
 def url(client: str) -> str:
     return f"https://localhost:{PORT}/?client={client}"
+
+
+def probe_url(client: str) -> str:
+    """Page on the second server where fixed clients read their own Client Hints."""
+    return f"https://localhost:{PROBE_PORT}/?client={client}"
 
 
 def wait_for_signals(client: str, timeout: float = 30) -> bool:
@@ -117,6 +123,24 @@ def run_playwright(name: str, browser: str, headless: bool, channel: str | None 
         b.close()
 
 
+def run_playwright_fixed(name: str) -> None:
+    """Installed Chrome, headless, with the webdriver flag, screen and UA/Client Hints fixed."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        b = p.chromium.launch(
+            channel="chrome", headless=True, args=AUTOMATION_ARGS + SCREEN_ARGS,
+            ignore_default_args=["--enable-automation"],
+        )
+        page = b.new_context(ignore_https_errors=True, no_viewport=True).new_page()
+        page.goto(probe_url(name))
+        info = page.evaluate(BROWSER_INFO_JS)
+        page.context.new_cdp_session(page).send("Network.setUserAgentOverride", ua_override(info))
+        page.goto(url(name))
+        page.wait_for_function("document.title === 'done'", timeout=30000)
+        b.close()
+
+
 def run_camoufox(name: str, headless: bool) -> None:
     from camoufox.sync_api import Camoufox
 
@@ -127,15 +151,26 @@ def run_camoufox(name: str, headless: bool) -> None:
 
 
 # ---- Selenium / nodriver -----------------------------------------------------
-def run_selenium(name: str, headless: bool) -> None:
+def run_selenium(name: str, headless: bool, fix: str | None = None) -> None:
+    """``fix``: None, "ua-only" (webdriver flag off, UA string only) or "full"."""
     from selenium import webdriver
 
     opts = webdriver.ChromeOptions()
     opts.add_argument("--ignore-certificate-errors")
     if headless:
         opts.add_argument("--headless=new")
+    if fix:
+        for arg in AUTOMATION_ARGS + (SCREEN_ARGS if headless else []):
+            opts.add_argument(arg)
+        opts.add_experimental_option("excludeSwitches", ["enable-automation"])
     driver = webdriver.Chrome(options=opts)
     try:
+        if fix:
+            driver.get(probe_url(name))
+            info = driver.execute_script(f"return ({BROWSER_INFO_JS})();")
+            driver.execute_cdp_cmd(
+                "Network.setUserAgentOverride", ua_override(info, with_metadata=fix == "full")
+            )
         driver.get(url(name))
         if not wait_for_signals(name):
             raise TimeoutError("page did not post signals")
@@ -164,11 +199,12 @@ def run_nodriver(name: str, headless: bool) -> None:
 
 
 # ---- Puppeteer (TypeScript) --------------------------------------------------
-def run_puppeteer(name: str, headless: bool) -> None:
+def run_puppeteer(name: str, mode: str) -> None:
+    """``mode``: "headless", "headed" or "fixed" (see run.ts)."""
     folder = ROOT / "clients" / "puppeteer"
     npx = shutil.which("npx") or "npx"
     subprocess.run(
-        [npx, "tsx", "run.ts", url(name), "headless" if headless else "headed"],
+        [npx, "tsx", "run.ts", url(name), mode, probe_url(name)],
         cwd=folder, check=True, timeout=120, shell=os.name == "nt",
     )
 
@@ -263,7 +299,12 @@ CLIENTS = {
     "selenium-chrome-headed": lambda n: run_selenium(n, False),
     "nodriver-headed": lambda n: run_nodriver(n, False),
     "nodriver-headless": lambda n: run_nodriver(n, True),
-    "puppeteer-headless": lambda n: run_puppeteer(n, True),
+    "puppeteer-headless": lambda n: run_puppeteer(n, "headless"),
+    # The same clients with fixes applied (clients/fixes.py); report.py pairs them.
+    "selenium-chrome-headless-ua-only": lambda n: run_selenium(n, True, fix="ua-only"),
+    "selenium-chrome-headless-fixed": lambda n: run_selenium(n, True, fix="full"),
+    "playwright-chrome-headless-fixed": run_playwright_fixed,
+    "puppeteer-headless-fixed": lambda n: run_puppeteer(n, "fixed"),
 }
 
 
@@ -277,6 +318,7 @@ def main() -> int:
         parser.error(f"unknown clients: {sorted(unknown)}")
 
     server = start_in_thread(PORT, out_dir=RAW)
+    probe = start_in_thread(PROBE_PORT, out_dir=RAW / "_probe")  # kept out of the report
     time.sleep(0.3)
     failures = 0
     for name in names:
@@ -291,6 +333,7 @@ def main() -> int:
             error_file.write_text(traceback.format_exc(), encoding="utf-8")
             print(f"FAIL  {name}: see {error_file.relative_to(ROOT)}", flush=True)
     server.shutdown()
+    probe.shutdown()
     return 1 if failures else 0
 
 
