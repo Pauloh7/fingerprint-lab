@@ -125,7 +125,7 @@ check them against the JA4 that tls.peet.ws reported.
 - `fplab/http2.py`: reads the client's first frames and decodes the first header
   block with HPACK to get the Akamai fingerprint and header order.
 - `fplab/page.py`: the page browsers load; its script posts JavaScript signals back.
-- `clients/run_clients.py`: the 22 clients, including the two hand-launched
+- `clients/run_clients.py`: the 25 clients, including the two hand-launched
   baselines. `clients/puppeteer/run.ts` is the Puppeteer client in TypeScript.
 - `clients/fixes.py`: the launch flags and the User-Agent/Client Hints override used
   by the `*-fixed` clients.
@@ -172,3 +172,7 @@ python -m fplab.server
   timing), no canvas or audio hashing.
 - The JA4 ALPN rule for non-alphanumeric values follows my reading of the spec and is
   not covered by the external validation.
+
+## License
+
+The code is under the [MIT License](LICENSE).
