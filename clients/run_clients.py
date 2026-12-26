@@ -4,7 +4,8 @@ Each client opens https://localhost:<port>/?client=<name>. HTTP libraries only
 fetch the page; browsers also run its JavaScript, which posts signals back.
 
 Usage:
-    python clients/run_clients.py              # all clients
+    python clients/run_clients.py              # all clients, once
+    python clients/run_clients.py --runs 3     # all clients, three times (results/raw/run-1 ...)
     python clients/run_clients.py --only camoufox-headless chrome-real
 """
 
@@ -33,6 +34,8 @@ from fplab.server import start_in_thread  # noqa: E402
 RAW = ROOT / "results" / "raw"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 PORT = 8443
+capture_dir = RAW
+"""Folder of the current run; set by ``run_all``."""
 
 
 def url(client: str) -> str:
@@ -45,7 +48,7 @@ def probe_url(client: str) -> str:
 
 
 def wait_for_signals(client: str, timeout: float = 30) -> bool:
-    path = RAW / f"{client}.json"
+    path = capture_dir / f"{client}.json"
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if path.exists():
@@ -334,9 +337,35 @@ CLIENTS = {
 }
 
 
+def run_all(names: list[str], server, folder: Path) -> int:
+    """Run the clients once, storing the captures in ``folder``. Returns how many failed."""
+    global capture_dir
+    capture_dir = folder
+    folder.mkdir(parents=True, exist_ok=True)
+    server.store.out_dir = folder
+    failures = 0
+    for name in names:
+        capture, error_file = folder / f"{name}.json", folder / f"{name}.error.txt"
+        # An old capture would pass for the new one, and the browser would be closed before loading the page.
+        capture.unlink(missing_ok=True)
+        error_file.unlink(missing_ok=True)
+        started = time.monotonic()
+        try:
+            CLIENTS[name](name)
+            if not capture.exists():
+                raise RuntimeError("the client finished without reaching the server")
+            print(f"ok    {name} ({time.monotonic() - started:.1f}s)", flush=True)
+        except Exception:  # noqa: BLE001 - record and keep going with other clients
+            failures += 1
+            error_file.write_text(traceback.format_exc(), encoding="utf-8")
+            print(f"FAIL  {name}: see {error_file.relative_to(ROOT)}", flush=True)
+    return failures
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="*", help="client names to run")
+    parser.add_argument("--runs", type=int, default=1, help="times to run the whole list (default 1)")
     args = parser.parse_args()
     names = args.only or list(CLIENTS)
     unknown = set(names) - set(CLIENTS)
@@ -347,17 +376,9 @@ def main() -> int:
     probe = start_in_thread(PROBE_PORT, out_dir=RAW / "_probe")  # kept out of the report
     time.sleep(0.3)
     failures = 0
-    for name in names:
-        error_file = RAW / f"{name}.error.txt"
-        error_file.unlink(missing_ok=True)
-        started = time.monotonic()
-        try:
-            CLIENTS[name](name)
-            print(f"ok    {name} ({time.monotonic() - started:.1f}s)", flush=True)
-        except Exception:  # noqa: BLE001 - record and keep going with other clients
-            failures += 1
-            error_file.write_text(traceback.format_exc(), encoding="utf-8")
-            print(f"FAIL  {name}: see {error_file.relative_to(ROOT)}", flush=True)
+    for number in range(1, args.runs + 1):
+        print(f"run {number} of {args.runs}", flush=True)
+        failures += run_all(names, server, RAW / f"run-{number}")
     server.shutdown()
     probe.shutdown()
     return 1 if failures else 0

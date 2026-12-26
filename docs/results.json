@@ -1,0 +1,1006 @@
+{
+ "measured_on": "2026-12-26",
+ "runs": 3,
+ "browsers": {
+  "chrome": "Chrome 159",
+  "firefox": "Firefox 162"
+ },
+ "versions": [
+  "requests 2.34.2",
+  "httpx 0.29.0",
+  "curl_cffi 0.17.1",
+  "playwright 1.62.0",
+  "camoufox 0.5.11",
+  "selenium 4.55.0",
+  "seleniumbase 4.60.5",
+  "nodriver 0.50.99",
+  "puppeteer 26.2.0"
+ ],
+ "headers_lost_by_half_fix": [
+  "sec-ch-ua",
+  "sec-ch-ua-mobile",
+  "sec-ch-ua-platform"
+ ],
+ "groups": {
+  "libraries": [
+   "requests",
+   "httpx-http1",
+   "httpx-http2",
+   "curl_cffi-chrome",
+   "curl_cffi-firefox"
+  ],
+  "defaults": [
+   "playwright-chromium-headless-shell",
+   "playwright-chromium-new-headless",
+   "playwright-chromium-headed",
+   "playwright-chrome-headless",
+   "playwright-firefox-headless",
+   "puppeteer-headless",
+   "selenium-chrome-headless",
+   "selenium-chrome-headed"
+  ],
+  "stealth": [
+   "camoufox-headless",
+   "nodriver-headed",
+   "nodriver-headless",
+   "seleniumbase-uc-headed",
+   "seleniumbase-cdp-headed",
+   "seleniumbase-cdp-headless"
+  ],
+  "fixed": [
+   "selenium-chrome-headless-ua-only",
+   "selenium-chrome-headless-fixed",
+   "playwright-chrome-headless-fixed",
+   "puppeteer-headless-fixed"
+  ]
+ },
+ "clients": {
+  "requests": {
+   "name": "requests",
+   "claims": [
+    "python-requests/2.34.2"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1812h1_85036bcba153_b26ce05bbdd6"
+   ],
+   "http2": [
+    "HTTP/1.1"
+   ],
+   "javascript": false,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [
+     {
+      "text": "header list matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "user_agent": [
+     {
+      "text": "non-browser User-Agent `python-requests/2.34.2`",
+      "runs": 3
+     }
+    ],
+    "javascript": []
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "none",
+    "headers": "differs",
+    "user_agent": "differs",
+    "javascript": "none"
+   }
+  },
+  "httpx-http1": {
+   "name": "httpx-http1",
+   "claims": [
+    "python-httpx/0.29.0"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1812h1_85036bcba153_d41ae481755e"
+   ],
+   "http2": [
+    "HTTP/1.1"
+   ],
+   "javascript": false,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [
+     {
+      "text": "header list matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "user_agent": [
+     {
+      "text": "non-browser User-Agent `python-httpx/0.29.0`",
+      "runs": 3
+     }
+    ],
+    "javascript": []
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "none",
+    "headers": "differs",
+    "user_agent": "differs",
+    "javascript": "none"
+   }
+  },
+  "httpx-http2": {
+   "name": "httpx-http2",
+   "claims": [
+    "python-httpx/0.29.0"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1812h1_85036bcba153_d41ae481755e"
+   ],
+   "http2": [
+    "1:4096;2:0;4:65535;5:16384;3:100;6:65536|16777216|0|m,a,s,p"
+   ],
+   "javascript": false,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "http2": [
+     {
+      "text": "HTTP/2 fingerprint matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "headers": [
+     {
+      "text": "header list matches neither Chrome nor Firefox",
+      "runs": 3
+     }
+    ],
+    "user_agent": [
+     {
+      "text": "non-browser User-Agent `python-httpx/0.29.0`",
+      "runs": 3
+     }
+    ],
+    "javascript": []
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "differs",
+    "headers": "differs",
+    "user_agent": "differs",
+    "javascript": "none"
+   }
+  },
+  "curl_cffi-chrome": {
+   "name": "curl_cffi-chrome",
+   "claims": [
+    "Chrome 154"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": false,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [
+     {
+      "text": "header list differs (+cache-control)",
+      "runs": 3
+     }
+    ],
+    "user_agent": [
+     {
+      "text": "User-Agent claims macOS; host is Windows",
+      "runs": 3
+     }
+    ],
+    "javascript": []
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "differs",
+    "user_agent": "differs",
+    "javascript": "none"
+   }
+  },
+  "curl_cffi-firefox": {
+   "name": "curl_cffi-firefox",
+   "claims": [
+    "Firefox 160"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_3cbfd9057e0d"
+   ],
+   "http2": [
+    "1:65536;2:0;4:131072;5:16384|12517377|0|m,p,a,s"
+   ],
+   "javascript": false,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": []
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "none"
+   }
+  },
+  "playwright-chromium-headless-shell": {
+   "name": "playwright-chromium-headless-shell",
+   "claims": [
+    "HeadlessChrome 151"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1516h2_8daaf6152771_806a8c22fdea"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 differs from real chrome (-ext 0xca34)",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [
+     {
+      "text": "header list differs (-accept-language)",
+      "runs": 3
+     }
+    ],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "`HeadlessChrome` in userAgentData brands",
+      "runs": 3
+     },
+     {
+      "text": "software WebGL (SwiftShader)",
+      "runs": 3
+     },
+     {
+      "text": "0 plugins",
+      "runs": 3
+     },
+     {
+      "text": "`window.chrome` missing",
+      "runs": 3
+     },
+     {
+      "text": "Notification.permission `denied` but Permissions API `prompt`",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "same",
+    "headers": "differs",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "playwright-chromium-new-headless": {
+   "name": "playwright-chromium-new-headless",
+   "claims": [
+    "HeadlessChrome 151"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1516h2_8daaf6152771_806a8c22fdea"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 differs from real chrome (-ext 0xca34)",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "playwright-chromium-headed": {
+   "name": "playwright-chromium-headed",
+   "claims": [
+    "Chrome 151"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1516h2_8daaf6152771_806a8c22fdea"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 differs from real chrome (-ext 0xca34)",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "playwright-chrome-headless": {
+   "name": "playwright-chrome-headless",
+   "claims": [
+    "HeadlessChrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "playwright-firefox-headless": {
+   "name": "playwright-firefox-headless",
+   "claims": [
+    "Firefox 153"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1617h2_86a278354501_3cbfd9057e0d"
+   ],
+   "http2": [
+    "1:65536;2:0;4:131072;5:16384|12517377|0|m,p,a,s"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 differs from real firefox (+cipher 0xc00a)",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "puppeteer-headless": {
+   "name": "puppeteer-headless",
+   "claims": [
+    "HeadlessChrome 160"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1518h2_8daaf6152771_4980c97edce0"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [
+     {
+      "text": "JA4 differs from real chrome (+ext 0x12e0)",
+      "runs": 3
+     }
+    ],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen 800x600 (headless default)",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "differs",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "selenium-chrome-headless": {
+   "name": "selenium-chrome-headless",
+   "claims": [
+    "HeadlessChrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "screen 800x600 (headless default)",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "selenium-chrome-headed": {
+   "name": "selenium-chrome-headed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "`navigator.webdriver` is true",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "camoufox-headless": {
+   "name": "camoufox-headless",
+   "claims": [
+    "Firefox 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_3cbfd9057e0d"
+   ],
+   "http2": [
+    "1:65536;2:0;4:131072;5:16384|12517377|0|m,p,a,s"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "User-Agent claims macOS; host is Windows",
+      "runs": 2
+     }
+    ],
+    "javascript": []
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "sometimes",
+    "javascript": "same"
+   }
+  },
+  "nodriver-headed": {
+   "name": "nodriver-headed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "nodriver-headless": {
+   "name": "nodriver-headless",
+   "claims": [
+    "HeadlessChrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [
+     {
+      "text": "`HeadlessChrome` in User-Agent",
+      "runs": 3
+     }
+    ],
+    "javascript": [
+     {
+      "text": "screen 800x600 (headless default)",
+      "runs": 3
+     },
+     {
+      "text": "screen has no taskbar area (available size = full size)",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "differs",
+    "javascript": "differs"
+   }
+  },
+  "seleniumbase-uc-headed": {
+   "name": "seleniumbase-uc-headed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "seleniumbase-cdp-headed": {
+   "name": "seleniumbase-cdp-headed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "seleniumbase-cdp-headless": {
+   "name": "seleniumbase-cdp-headless",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "selenium-chrome-headless-ua-only": {
+   "name": "selenium-chrome-headless-ua-only",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [
+     {
+      "text": "header list differs (-sec-ch-ua, -sec-ch-ua-mobile, -sec-ch-ua-platform)",
+      "runs": 3
+     }
+    ],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "`navigator.userAgentData.brands` empty",
+      "runs": 3
+     },
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "differs",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "selenium-chrome-headless-fixed": {
+   "name": "selenium-chrome-headless-fixed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "playwright-chrome-headless-fixed": {
+   "name": "playwright-chrome-headless-fixed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 3
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "differs"
+   }
+  },
+  "puppeteer-headless-fixed": {
+   "name": "puppeteer-headless-fixed",
+   "claims": [
+    "Chrome 159"
+   ],
+   "runs": 3,
+   "ja4": [
+    "t13d1517h2_8daaf6152771_cb7bf5808d99"
+   ],
+   "http2": [
+    "1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p"
+   ],
+   "javascript": true,
+   "layers": {
+    "tls": [],
+    "http2": [],
+    "headers": [],
+    "user_agent": [],
+    "javascript": [
+     {
+      "text": "window outer size 0x0 when the page script ran",
+      "runs": 1
+     }
+    ]
+   },
+   "states": {
+    "tls": "same",
+    "http2": "same",
+    "headers": "same",
+    "user_agent": "same",
+    "javascript": "sometimes"
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Build results/RESULTS.md from results/raw/*.json.
+"""Build results/RESULTS.md from results/raw/run-*/*.json.
 
 Every client is compared with the real browser of its family (Chrome or
 Firefox, launched without any automation). The report lists only measured
@@ -49,8 +49,10 @@ def is_grease_hex(value: str) -> bool:
     return (v & 0x0F0F) == 0x0A0A and (v >> 8) == (v & 0xFF)
 
 
-def load_all() -> dict[str, dict]:
-    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(RAW.glob("*.json"))}
+def load_runs() -> list[dict[str, dict]]:
+    """One dictionary (client -> capture) for each run of clients/run_clients.py."""
+    folders = sorted(RAW.glob("run-*"), key=lambda p: int(p.name.split("-")[1]))
+    return [{p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(f.glob("*.json"))} for f in folders]
 
 
 def header(record: dict, name: str) -> str:
@@ -168,6 +170,19 @@ def flags(name: str, record: dict, base: dict | None, host_platform: str) -> lis
     return out
 
 
+def merged_flags(name: str, runs: list[dict[str, dict]]) -> dict[str, int]:
+    """Every difference of a client and the number of runs that had it. Each run is compared with its own baseline."""
+    counts: dict[str, int] = {}
+    for records in runs:
+        if name not in records:
+            continue
+        rec, fam = records[name], family(records[name])
+        host = (records.get("chrome-real", {}).get("browser") or {}).get("platform", "")
+        for flag in flags(name, rec, records.get(BASELINES[fam]) if fam else None, host):
+            counts[flag] = counts.get(flag, 0) + 1
+    return counts
+
+
 def versions() -> list[str]:
     rows = []
     for pkg in PACKAGES:
@@ -182,14 +197,17 @@ def versions() -> list[str]:
 
 
 def main() -> None:
-    records = load_all()
-    host_platform = (records.get("chrome-real", {}).get("browser") or {}).get("platform", "")
+    runs = load_runs()
+    if not runs:
+        raise SystemExit("no captures in results/raw/run-*: run clients/run_clients.py first")
+    records = {name: rec for run in runs for name, rec in run.items()}  # network columns: the last run
     order = ["chrome-real", "firefox-real"] + [n for n in records if n not in BASELINES.values()]
     lines = [
         "# Results",
         "",
         f"Generated {dt.date.today().isoformat()} on {platform.system()} {platform.release()} "
-        f"({platform.version()}), Python {platform.python_version()}.",
+        f"({platform.version()}), Python {platform.python_version()}. Runs: {len(runs)}. A difference that was not "
+        "in every run says in how many it was.",
         "",
         "Baselines: `chrome-real` and `firefox-real` are the installed Google Chrome and Firefox, "
         "launched with a fresh profile and no automation. Every other client is compared with the "
@@ -202,9 +220,8 @@ def main() -> None:
         "|---|---|---|---|---|---|",
     ]
     def found_for(name: str) -> list[str]:
-        rec = records[name]
-        fam = family(rec)
-        return flags(name, rec, records.get(BASELINES[fam]) if fam else None, host_platform)
+        total = sum(name in run for run in runs)
+        return [f if n == total else f"{f} ({n} of {total} runs)" for f, n in merged_flags(name, runs).items()]
 
     for name in order:
         rec = records.get(name)
@@ -240,7 +257,7 @@ def main() -> None:
     lines += [
         "",
         "Raw data for each client (full ClientHello, HTTP/2 frames, headers and JavaScript "
-        "signals) is in `results/raw/<client>.json`.",
+        "signals) is in `results/raw/run-<n>/<client>.json`.",
         "",
     ]
     OUT.write_text("\n".join(lines), encoding="utf-8")

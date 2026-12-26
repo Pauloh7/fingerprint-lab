@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="In which layer each tool differs from a browser opened by hand" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="460" rx="8" fill="#191919"/>
+<text x="372" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#efefef">TLS</text>
+<text x="484" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#efefef">HTTP/2</text>
+<text x="596" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#efefef">Headers</text>
+<text x="708" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#efefef">User-Agent</text>
+<text x="820" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#efefef">JavaScript</text>
+<line x1="28" x2="872" y1="66.0" y2="66.0" stroke="#383838"/>
+<text x="28" y="89" font-size="15" fill="#efefef">requests</text>
+<rect x="363" y="75" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="478" x2="490" y1="84" y2="84" stroke="#9c9c9c" stroke-width="2"/>
+<rect x="587" y="75" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="699" y="75" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="814" x2="826" y1="84" y2="84" stroke="#9c9c9c" stroke-width="2"/>
+<line x1="28" x2="872" y1="102.0" y2="102.0" stroke="#383838"/>
+<text x="28" y="125" font-size="15" fill="#efefef">curl_cffi, as Chrome</text>
+<circle cx="372" cy="120" r="4" fill="#338ced"/>
+<circle cx="484" cy="120" r="4" fill="#338ced"/>
+<rect x="587" y="111" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="699" y="111" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="814" x2="826" y1="120" y2="120" stroke="#9c9c9c" stroke-width="2"/>
+<line x1="28" x2="872" y1="138.0" y2="138.0" stroke="#383838"/>
+<text x="28" y="161" font-size="15" fill="#efefef">Playwright, default</text>
+<rect x="363" y="147" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<circle cx="484" cy="156" r="4" fill="#338ced"/>
+<rect x="587" y="147" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="699" y="147" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="811" y="147" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="28" x2="872" y1="174.0" y2="174.0" stroke="#383838"/>
+<text x="28" y="197" font-size="15" fill="#efefef">Puppeteer, default</text>
+<rect x="363" y="183" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<circle cx="484" cy="192" r="4" fill="#338ced"/>
+<circle cx="596" cy="192" r="4" fill="#338ced"/>
+<rect x="699" y="183" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="811" y="183" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="28" x2="872" y1="210.0" y2="210.0" stroke="#383838"/>
+<text x="28" y="233" font-size="15" fill="#efefef">Selenium, headless</text>
+<circle cx="372" cy="228" r="4" fill="#338ced"/>
+<circle cx="484" cy="228" r="4" fill="#338ced"/>
+<circle cx="596" cy="228" r="4" fill="#338ced"/>
+<rect x="699" y="219" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="811" y="219" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="28" x2="872" y1="246.0" y2="246.0" stroke="#383838"/>
+<text x="28" y="269" font-size="15" fill="#efefef">Selenium, only the User-Agent fixed</text>
+<circle cx="372" cy="264" r="4" fill="#338ced"/>
+<circle cx="484" cy="264" r="4" fill="#338ced"/>
+<rect x="587" y="255" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<circle cx="708" cy="264" r="4" fill="#338ced"/>
+<rect x="811" y="255" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="28" x2="872" y1="282.0" y2="282.0" stroke="#383838"/>
+<text x="28" y="305" font-size="15" fill="#efefef">Selenium, all the fixes</text>
+<circle cx="372" cy="300" r="4" fill="#338ced"/>
+<circle cx="484" cy="300" r="4" fill="#338ced"/>
+<circle cx="596" cy="300" r="4" fill="#338ced"/>
+<circle cx="708" cy="300" r="4" fill="#338ced"/>
+<rect x="811" y="291" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<line x1="28" x2="872" y1="318.0" y2="318.0" stroke="#383838"/>
+<text x="28" y="341" font-size="15" fill="#efefef">Camoufox</text>
+<circle cx="372" cy="336" r="4" fill="#338ced"/>
+<circle cx="484" cy="336" r="4" fill="#338ced"/>
+<circle cx="596" cy="336" r="4" fill="#338ced"/>
+<rect x="699" y="327" width="18" height="18" rx="4" fill="none" stroke="#e76624" stroke-width="2"/>
+<circle cx="820" cy="336" r="4" fill="#338ced"/>
+<line x1="28" x2="872" y1="354.0" y2="354.0" stroke="#383838"/>
+<text x="28" y="377" font-size="15" fill="#efefef">nodriver, headless</text>
+<circle cx="372" cy="372" r="4" fill="#338ced"/>
+<circle cx="484" cy="372" r="4" fill="#338ced"/>
+<circle cx="596" cy="372" r="4" fill="#338ced"/>
+<rect x="699" y="363" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="811" y="363" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<rect x="29" y="425" width="18" height="18" rx="4" fill="#e76624" stroke="#e76624" stroke-width="2"/>
+<text x="56" y="439" font-size="13" fill="#9c9c9c">differs from the real browser</text>
+<rect x="265" y="425" width="18" height="18" rx="4" fill="none" stroke="#e76624" stroke-width="2"/>
+<text x="292" y="439" font-size="13" fill="#9c9c9c">in some of the runs</text>
+<circle cx="444" cy="434" r="4" fill="#338ced"/>
+<text x="462" y="439" font-size="13" fill="#9c9c9c">no difference found</text>
+<line x1="608" x2="620" y1="434" y2="434" stroke="#9c9c9c" stroke-width="2"/>
+<text x="632" y="439" font-size="13" fill="#9c9c9c">nothing to compare</text>
+</svg>
